@@ -105,10 +105,10 @@
   <script>
     (() => {
       const defaults = [
-        { id: 'walls', name: 'Ремонт стен', unit: 'м²', price: 2500, qty: 30, on: true },
-        { id: 'floors', name: 'Ремонт полов', unit: 'м²', price: 1800, qty: 20, on: true },
-        { id: 'electrics', name: 'Электрика', unit: 'точка', price: 1200, qty: 10, on: true },
-        { id: 'demolition', name: 'Демонтаж', unit: 'м²', price: 900, qty: 20, on: false }
+        { id: 'walls', name: 'Ремонт стен', unit: 'м²', priceText: 'за м²', price: 2500, qty: 30, on: true },
+        { id: 'floors', name: 'Ремонт полов', unit: 'м²', priceText: 'за м²', price: 1800, qty: 20, on: true },
+        { id: 'electrics', name: 'Электрика', unit: 'точка', priceText: 'за точку', price: 1200, qty: 10, on: true },
+        { id: 'demolition', name: 'Демонтаж', unit: 'м²', priceText: 'за м²', price: 900, qty: 20, on: false }
       ];
       const labels = ['Расчёт', 'Заявка', 'Смета', 'Принятие', 'Депозит'];
       const numberFormat = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 });
@@ -156,7 +156,7 @@
             ${state.services.map((service) => `
               <div class="demo-service">
                 <input type="checkbox" id="on-${service.id}" data-service="on" data-id="${service.id}" ${service.on ? 'checked' : ''}>
-                <label for="on-${service.id}">${service.name}<span class="unit">${money(service.price)} за ${service.unit}</span></label>
+                <label for="on-${service.id}">${service.name}<span class="unit">${money(service.price)} ${service.priceText || 'за ' + service.unit}</span></label>
                 <div class="qty"><input type="number" min="0" step="1" value="${service.qty}" data-service="qty" data-id="${service.id}" aria-label="Количество: ${service.name}"><span class="unit">${service.unit}</span></div>
               </div>
             `).join('')}
