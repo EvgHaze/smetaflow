@@ -14,8 +14,7 @@
     <div class="container header-inner">
       <a class="logo" href="#top" aria-label="SmetaFlow — на главную">Smeta<span>Flow</span></a>
       <nav class="nav" aria-label="Навигация">
-        <a href="#how">Как работает</a>
-        <a href="demo/">Демо</a>
+        <a href="#how">Как это работает</a>
         <a href="#audience">Кому</a>
         <a href="#pilot">Пилот</a>
       </nav>
@@ -32,8 +31,7 @@
           <p class="lead">Клиент считает услугу, оставляет заявку, получает смету, принимает её и платит депозит — в одном сценарии. Без WooCommerce и CRM.</p>
           <div class="hero-actions">
             <a class="btn" href="#pilot">Попасть в ранний доступ</a>
-            <a class="btn btn-ghost" href="demo/">Посмотреть прототип</a>
-            <a class="btn btn-ghost" href="#how">Как это работает</a>
+            <a class="btn btn-ghost" href="#how">Посмотреть прототип</a>
           </div>
           <p class="hero-note">Ранняя версия. Ищем 5–10 сервисных компаний на пилот — бесплатно на время теста.</p>
         </div>
@@ -88,29 +86,13 @@
 
     <section class="section" id="how">
       <div class="container">
-        <div class="section-kicker">Как это работает</div>
-        <h2>Один понятный путь от расчёта до депозита</h2>
-        <div class="steps">
-          <article class="step">
-            <div class="step-num">1</div>
-            <h3>Клиент считает</h3>
-            <p>Выбирает услуги и параметры на сайте и видит предварительный расчёт. Оставляет контакты.</p>
-          </article>
-          <article class="step">
-            <div class="step-num">2</div>
-            <h3>Вы отправляете смету</h3>
-            <p>Позиции, срок, итог и депозит — в одном документе. Клиенту уходит одна ссылка.</p>
-          </article>
-          <article class="step">
-            <div class="step-num">3</div>
-            <h3>Клиент принимает</h3>
-            <p>Нажимает «Принять» на понятной странице. Вы сразу видите статус.</p>
-          </article>
-          <article class="step">
-            <div class="step-num">4</div>
-            <h3>Депозит</h3>
-            <p>Клиент переходит по платёжной ссылке. Вы отмечаете оплату и ведёте сделку дальше.</p>
-          </article>
+        <div class="section-kicker">Прототип</div>
+        <h2>Попробуйте сценарий целиком</h2>
+        <p class="lead-small">Нажмите «Оставить заявку» — и пройдите путь от расчёта до депозита. Это интерактивный прототип интерфейса, не рабочий плагин и не реальная оплата.</p>
+        <div class="demo-note">Данные не отправляются · это только прототип</div>
+        <div class="demo-shell">
+          <ol class="demo-steps" id="demo-steps" aria-label="Шаги сценария"></ol>
+          <section class="demo-panel" id="demo-box" aria-live="polite"></section>
         </div>
       </div>
     </section>
@@ -170,7 +152,7 @@
             <li>Вы влияете на то, что попадёт в продукт</li>
           </ul>
           <p class="fine">Оплата не нужна. Это исследование и ранний доступ, а не продажа готового продукта. Данные из письма используем только для связи по пилоту.</p>
-          <p class="fine">Сейчас готов <a href="demo/" style="color: #ffb28f;">прототип сценария</a>; MVP плагина — в разработке.</p>
+          <p class="fine">Сейчас готов <a href="#how" style="color: #ffb28f;">прототип сценария</a>; MVP плагина — в разработке.</p>
         </div>
 
         <div class="form-card">
@@ -227,5 +209,6 @@
     </div>
   </footer>
 
+  <script src="static/demo.js" defer></script>
 </body>
 </html>
