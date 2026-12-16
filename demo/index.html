@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Прототип SmetaFlow — путь от расчёта до депозита</title>
+  <meta name="description" content="Кликабельный прототип сценария SmetaFlow: расчёт, заявка, смета, принятие и депозит.">
+  <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/styles.css">
+  <style>
+    .demo-page { padding: 58px 0 70px; }
+    .demo-page h1 { max-width: 900px; margin-bottom: 16px; font-size: clamp(36px, 5vw, 60px); }
+    .demo-note { display: inline-block; margin: 8px 0 26px; padding: 8px 12px; border-radius: 999px; background: #fbe8d9; color: #8e3d1c; font-size: 12px; font-weight: 700; }
+    .demo-shell { display: grid; grid-template-columns: 250px 1fr; gap: 26px; align-items: start; }
+    .demo-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+    .demo-steps li { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border: 1px solid transparent; border-radius: 12px; color: var(--muted); font-size: 14px; }
+    .demo-steps li span { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; background: #eae3d5; color: #6a766f; font-size: 12px; font-weight: 800; }
+    .demo-steps li.active { background: var(--paper); border-color: var(--line); color: var(--ink); font-weight: 750; }
+    .demo-steps li.active span { background: var(--accent); color: #fff; }
+    .demo-steps li.done span { background: var(--green); color: #fff; }
+    .demo-panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px; }
+    .demo-panel h2 { margin: 0 0 6px; font-size: 25px; letter-spacing: -.04em; }
+    .demo-panel .step-caption { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
+    .demo-service { display: grid; grid-template-columns: 26px 1fr 130px; gap: 10px; align-items: center; border-top: 1px solid var(--line); padding: 13px 0; }
+    .demo-service label { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; font-weight: 650; }
+    .demo-service input[type="checkbox"] { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--green); }
+    .demo-service .unit { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; font-weight: 400; }
+    .demo-service .qty { display: flex; align-items: center; gap: 7px; }
+    .demo-service input[type="number"] { width: 72px; border: 1px solid #d9d1c2; border-radius: 8px; padding: 7px 8px; font: inherit; background: #fffdf8; }
+    .demo-total { display: flex; justify-content: space-between; gap: 20px; border-top: 2px solid var(--ink); margin-top: 12px; padding: 18px 0 6px; font-size: 20px; font-weight: 850; }
+    .demo-deposit { display: flex; justify-content: space-between; gap: 20px; padding: 7px 0; color: var(--green); font-weight: 700; }
+    .demo-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; align-items: center; }
+    .demo-actions .fine { margin: 0 0 0 auto; }
+    .demo-client-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0 4px; }
+    .demo-client-fields label { display: block; margin-bottom: 5px; font-size: 12px; font-weight: 700; }
+    .demo-client-fields input { width: 100%; border: 1px solid #d9d1c2; border-radius: 9px; padding: 9px 10px; font: inherit; background: #fffdf8; }
+    .demo-line { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); padding: 11px 0; font-size: 14px; color: var(--muted); }
+    .demo-line b { color: var(--ink); font-weight: 650; }
+    .demo-card { border: 1px solid var(--line); border-radius: 14px; padding: 20px; background: #fffdf8; margin-top: 16px; }
+    .demo-card .number { display: block; margin-bottom: 16px; color: var(--muted); font-size: 12px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    .demo-status { display: inline-block; border-radius: 999px; padding: 5px 9px; margin-bottom: 14px; background: #fbe8d9; color: #8e3d1c; font-size: 11px; font-weight: 750; }
+    .demo-status.ok { background: var(--green-soft); color: var(--green); }
+    .demo-message { padding: 13px 15px; margin: 14px 0; border-radius: 10px; background: #eaf1ea; color: var(--green); font-size: 13px; }
+    .demo-message.error { background: #fbe8d9; color: #8e3d1c; }
+    .demo-back-link { color: var(--muted); font-size: 13px; }
+    @media (max-width: 900px) {
+      .demo-shell { grid-template-columns: 1fr; }
+      .demo-steps { grid-template-columns: repeat(5, 1fr); gap: 4px; }
+      .demo-steps li { flex-direction: column; gap: 4px; text-align: center; font-size: 11px; padding: 8px 5px; }
+    }
+    @media (max-width: 600px) {
+      .demo-service { grid-template-columns: 24px 1fr; }
+      .demo-service .qty { grid-column: 2; }
+      .demo-client-fields { grid-template-columns: 1fr; }
+      .demo-panel { padding: 20px; }
+      .demo-steps { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../">Smeta<span>Flow</span></a>
+      <nav class="nav" aria-label="Навигация">
+        <a href="../">О продукте</a>
+        <a href="../#pilot">Пилот</a>
+      </nav>
+      <a class="btn btn-small" href="mailto:janesssio@icloud.com?subject=Пилот%20SmetaFlow">Написать письмо</a>
+    </div>
+  </header>
+
+  <main class="demo-page">
+    <div class="container">
+      <div class="eyebrow">Интерактивный прототип</div>
+      <h1>Путь клиента: от расчёта до депозита</h1>
+      <p class="lead">Нажмите «Оставить заявку» — и пройдите сценарий, который мы делаем для сервисных компаний на WordPress. Это прототип интерфейса, не рабочий плагин и не реальная оплата.</p>
+      <div class="demo-note">Данные не отправляются · без звонков · только переписка</div>
+
+      <div class="demo-shell">
+        <ol class="demo-steps" id="demo-steps" aria-label="Шаги сценария"></ol>
+        <section class="demo-panel" id="demo-box" aria-live="polite"></section>
+      </div>
+
+      <div class="demo-actions" style="margin-top: 28px;">
+        <a class="btn" href="../#pilot">Хочу на пилот</a>
+        <a class="btn btn-ghost" href="../">Вернуться на страницу продукта</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="logo" href="../">Smeta<span>Flow</span></a>
+        <p class="fine">Ранняя версия продукта. Рабочее название.</p>
+      </div>
+      <div class="footer-contact">
+        <a href="mailto:janesssio@icloud.com">janesssio@icloud.com</a>
+        <a href="../#pilot">Пилот</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const defaults = [
+        { id: 'walls', name: 'Ремонт стен', unit: 'м²', price: 2500, qty: 30, on: true },
+        { id: 'floors', name: 'Ремонт полов', unit: 'м²', price: 1800, qty: 20, on: true },
+        { id: 'electrics', name: 'Электрика', unit: 'точка', price: 1200, qty: 10, on: true },
+        { id: 'demolition', name: 'Демонтаж', unit: 'м²', price: 900, qty: 20, on: false }
+      ];
+      const labels = ['Расчёт', 'Заявка', 'Смета', 'Принятие', 'Депозит'];
+      const numberFormat = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 });
+      const stepsEl = document.getElementById('demo-steps');
+      const box = document.getElementById('demo-box');
+
+      let state = {
+        step: 0,
+        services: defaults.map((item) => ({ ...item })),
+        name: 'Иван Петров',
+        email: 'client@example.com',
+        paid: false
+      };
+
+      const money = (value) => numberFormat.format(value);
+      const selected = () => state.services.filter((service) => service.on);
+      const total = () => selected().reduce((sum, service) => sum + service.qty * service.price, 0);
+      const deposit = () => Math.round(total() * 0.3);
+      const lines = () => selected().map((service) =>
+        `<div class="demo-line"><span>${service.name} · ${service.qty} ${service.unit}</span><b>${money(service.qty * service.price)}</b></div>`
+      ).join('');
+
+      function renderSteps() {
+        stepsEl.innerHTML = labels.map((label, index) => {
+          const stateClass = index === state.step ? 'active' : (index < state.step ? 'done' : '');
+          return `<li class="${stateClass}"><span>${index + 1}</span>${label}</li>`;
+        }).join('');
+      }
+
+      function render() {
+        renderSteps();
+        if (state.step === 0) renderEstimate();
+        if (state.step === 1) renderRequest();
+        if (state.step === 2) renderQuote();
+        if (state.step === 3) renderClientQuote();
+        if (state.step === 4) renderDeposit();
+        bindActions();
+      }
+
+      function renderEstimate() {
+        box.innerHTML = `
+          <h2>Клиент считает услугу</h2>
+          <p class="step-caption">Отметьте услуги и количество — итог обновляется сразу.</p>
+          <div id="services-list">
+            ${state.services.map((service) => `
+              <div class="demo-service">
+                <input type="checkbox" id="on-${service.id}" data-service="on" data-id="${service.id}" ${service.on ? 'checked' : ''}>
+                <label for="on-${service.id}">${service.name}<span class="unit">${money(service.price)} за ${service.unit}</span></label>
+                <div class="qty"><input type="number" min="0" step="1" value="${service.qty}" data-service="qty" data-id="${service.id}" aria-label="Количество: ${service.name}"><span class="unit">${service.unit}</span></div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="demo-total"><span>Предварительная оценка</span><b id="estimate-total">${money(total())}</b></div>
+          <div class="demo-deposit"><span>Депозит 30% (в смете)</span><b id="estimate-deposit">${money(deposit())}</b></div>
+          <div class="demo-client-fields">
+            <div><label for="demo-name">Имя клиента</label><input id="demo-name" type="text" value="${escapeHtml(state.name)}" maxlength="80"></div>
+            <div><label for="demo-email">Email клиента</label><input id="demo-email" type="email" value="${escapeHtml(state.email)}" maxlength="120"></div>
+          </div>
+          <div class="demo-actions">
+            <button class="btn" type="button" data-next="1">Оставить заявку →</button>
+            <span class="fine">Демо: данные не отправляются.</span>
+          </div>
+        `;
+        box.querySelectorAll('[data-service]').forEach((input) => {
+          input.addEventListener('input', () => {
+            const service = state.services.find((item) => item.id === input.dataset.id);
+            if (!service) return;
+            if (input.dataset.service === 'on') service.on = input.checked;
+            if (input.dataset.service === 'qty') service.qty = Math.max(0, Number(input.value) || 0);
+            const totalEl = document.getElementById('estimate-total');
+            const depositEl = document.getElementById('estimate-deposit');
+            if (totalEl) totalEl.textContent = money(total());
+            if (depositEl) depositEl.textContent = money(deposit());
+          });
+        });
+      }
+
+      function rememberClient() {
+        const nameEl = document.getElementById('demo-name');
+        const emailEl = document.getElementById('demo-email');
+        if (nameEl && nameEl.value.trim()) state.name = nameEl.value.trim();
+        if (emailEl && emailEl.value.trim()) state.email = emailEl.value.trim();
+      }
+
+      function renderRequest() {
+        box.innerHTML = `
+          <h2>Заявка в админке</h2>
+          <p class="step-caption">Клиент нажал «Оставить заявку». Теперь у вас есть контакт и расчёт.</p>
+          <div class="demo-card">
+            <span class="number">Заявка № 104 · новая</span>
+            <div class="demo-line"><span>Клиент</span><b>${escapeHtml(state.name)}</b></div>
+            <div class="demo-line"><span>Email</span><b>${escapeHtml(state.email)}</b></div>
+            ${lines()}
+          </div>
+          <div class="demo-total"><span>Итого</span><b>${money(total())}</b></div>
+          <div class="demo-actions">
+            <button class="btn" type="button" data-next="2">Создать смету →</button>
+            <button class="btn btn-ghost" type="button" data-prev>Назад</button>
+          </div>
+        `;
+      }
+
+      function renderQuote() {
+        box.innerHTML = `
+          <h2>Смета готова</h2>
+          <p class="step-caption">Проверьте позиции и отправьте клиенту одну ссылку.</p>
+          <div class="demo-card">
+            <span class="number">Смета № 104 · черновик</span>
+            <div class="demo-line"><span>Клиент</span><b>${escapeHtml(state.name)}</b></div>
+            ${lines()}
+          </div>
+          <div class="demo-total"><span>Итого</span><b>${money(total())}</b></div>
+          <div class="demo-deposit"><span>Депозит 30%</span><b>${money(deposit())}</b></div>
+          <div class="demo-actions">
+            <button class="btn" type="button" data-next="3">Отправить клиенту →</button>
+            <button class="btn btn-ghost" type="button" data-prev>Назад</button>
+          </div>
+        `;
+      }
+
+      function renderClientQuote() {
+        box.innerHTML = `
+          <h2>Клиент открыл смету</h2>
+          <p class="step-caption">Одна страница без личного кабинета: принять или отклонить.</p>
+          <div class="demo-card">
+            <span class="number">Смета № 104 · действительна 14 дней</span>
+            ${lines()}
+          </div>
+          <div class="demo-total"><span>Итого</span><b>${money(total())}</b></div>
+          <div class="demo-deposit"><span>Депозит 30%</span><b>${money(deposit())}</b></div>
+          <div class="demo-actions">
+            <button class="btn" type="button" data-accept>Принять смету</button>
+            <button class="btn btn-ghost" type="button" data-reset>Отклонить</button>
+            <button class="btn btn-ghost" type="button" data-prev>Назад</button>
+          </div>
+        `;
+      }
+
+      function renderDeposit() {
+        if (state.paid) {
+          box.innerHTML = `
+            <h2>Готово</h2>
+            <p class="step-caption">В продукте здесь заказ получил бы статус «депозит оплачен», а вы — уведомление.</p>
+            <div class="demo-message">Демо-оплата прошла. В реальном сценарии клиент платит по вашей платёжной ссылке (ЮKassa, CloudPayments, СБП и т.п.).</div>
+            <div class="demo-card">
+              <span class="number">Смета № 104 · принята · депозит оплачен</span>
+              <div class="demo-line"><span>Клиент</span><b>${escapeHtml(state.name)}</b></div>
+              <div class="demo-line"><span>Депозит</span><b>${money(deposit())}</b></div>
+              <div class="demo-line"><span>Остаток</span><b>${money(total() - deposit())}</b></div>
+            </div>
+            <div class="demo-actions">
+              <button class="btn btn-ghost" type="button" data-reset>Начать заново</button>
+            </div>
+          `;
+          return;
+        }
+        box.innerHTML = `
+          <h2>Смета принята</h2>
+          <p class="step-caption">Клиент нажал «Принять». Теперь — депозит по вашей ссылке.</p>
+          <div class="demo-card">
+            <span class="number">Смета № 104 · принята</span>
+            <div class="demo-line"><span>Клиент</span><b>${escapeHtml(state.name)}</b></div>
+            <div class="demo-line"><span>Депозит 30%</span><b>${money(deposit())}</b></div>
+            <div class="demo-line"><span>Остаток</span><b>${money(total() - deposit())}</b></div>
+          </div>
+          <div class="demo-message">В демо оплата не выполняется. Нажмите кнопку, чтобы посмотреть, как выглядел бы следующий статус.</div>
+          <div class="demo-actions">
+            <button class="btn" type="button" data-pay>Оплатить депозит (демо)</button>
+            <button class="btn btn-ghost" type="button" data-prev>Назад</button>
+          </div>
+        `;
+      }
+
+      function bindActions() {
+        box.querySelectorAll('[data-next]').forEach((button) => {
+          button.addEventListener('click', () => {
+            rememberClient();
+            state.step = Number(button.dataset.next);
+            render();
+          });
+        });
+        box.querySelectorAll('[data-prev]').forEach((button) => {
+          button.addEventListener('click', () => {
+            rememberClient();
+            state.step = Math.max(0, state.step - 1);
+            render();
+          });
+        });
+        box.querySelectorAll('[data-accept]').forEach((button) => {
+          button.addEventListener('click', () => { state.paid = false; state.step = 4; render(); });
+        });
+        box.querySelectorAll('[data-pay]').forEach((button) => {
+          button.addEventListener('click', () => { state.paid = true; render(); });
+        });
+        box.querySelectorAll('[data-reset]').forEach((button) => {
+          button.addEventListener('click', () => {
+            state = { step: 0, services: defaults.map((item) => ({ ...item })), name: 'Иван Петров', email: 'client@example.com', paid: false };
+            render();
+          });
+        });
+      }
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>
