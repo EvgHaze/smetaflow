@@ -7,7 +7,7 @@
   <title>SmetaFlow — смета, которую клиент принимает и оплачивает</title>
   <meta name="description" content="Плагин для WordPress для сервисных компаний: расчёт, заявка, смета, принятие клиентом и депозит — без WooCommerce и CRM.">
   <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="static/styles.css?v=20261216-3">
+  <link rel="stylesheet" href="static/styles.css?v=20261217-1">
 </head>
 <body>
   <header class="site-header">
@@ -33,7 +33,7 @@
             <a class="btn" href="#pilot">Попасть в ранний доступ</a>
             <a class="btn btn-ghost" href="#how">Посмотреть прототип</a>
           </div>
-          <p class="hero-note">Ранняя версия. Ищем 5–10 сервисных компаний на пилот — бесплатно на время теста.</p>
+          <p class="hero-note">MVP готов и проверен. Ищем 5–10 сервисных компаний на бесплатный пилот.</p>
         </div>
 
         <div class="quote-card" aria-label="Пример сметы">
@@ -88,12 +88,31 @@
       <div class="container">
         <div class="section-kicker">Прототип</div>
         <h2>Попробуйте сценарий целиком</h2>
-        <p class="lead-small">Нажмите «Оставить заявку» — и пройдите путь от расчёта до депозита. Это интерактивный прототип интерфейса, не рабочий плагин и не реальная оплата.</p>
+        <p class="lead-small">Нажмите «Оставить заявку» — и пройдите путь от расчёта до депозита. Это интерактивный прототип сценария; сам плагин уже работает и показан ниже.</p>
         <div class="demo-note">Данные не отправляются · это только прототип</div>
         <div class="demo-shell">
           <ol class="demo-steps" id="demo-steps" aria-label="Шаги сценария"></ol>
           <section class="demo-panel" id="demo-box" aria-live="polite"></section>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="plugin">
+      <div class="container">
+        <div class="section-kicker">Плагин 0.5.1</div>
+        <h2>Уже работает на WordPress</h2>
+        <p class="lead-small">Форма расчёта, заявка, смета, принятие и депозит — в одном плагине. Ниже — скриншоты рабочей версии.</p>
+        <div class="screenshot-grid">
+          <figure class="screenshot-card">
+            <img src="static/plugin-estimator.png" alt="Форма расчёта услуги SmetaFlow на сайте WordPress" loading="lazy">
+            <figcaption>Клиент выбирает услуги и сразу видит предварительный итог</figcaption>
+          </figure>
+          <figure class="screenshot-card">
+            <img src="static/plugin-quote.png" alt="Публичная страница сметы SmetaFlow с кнопками принятия и отклонения" loading="lazy">
+            <figcaption>Клиент открывает смету по ссылке и принимает решение</figcaption>
+          </figure>
+        </div>
+        <p class="fine">В админке есть редактор позиций сметы, депозита и платёжной ссылки; на страницу можно вставить шорткод или Gutenberg-блок.</p>
       </div>
     </section>
 
@@ -116,14 +135,15 @@
     <section class="section">
       <div class="container two-col">
         <div>
-          <div class="section-kicker">В ранней версии</div>
-          <h2>То, что нужно для первой сделки</h2>
+          <div class="section-kicker">Что уже работает</div>
+          <h2>То, что уже есть для первой сделки</h2>
           <ul class="check-list">
             <li>Публичный расчёт услуги и сбор заявок</li>
             <li>Смета с позициями, итогом и депозитом</li>
             <li>Ссылка для клиента: принять или отклонить</li>
             <li>Платёжная ссылка после принятия</li>
             <li>Email-уведомления о новых заявках и решениях</li>
+            <li>Редактор позиций сметы и письмо клиенту</li>
             <li>Без обязательного WooCommerce и без CRM</li>
           </ul>
         </div>
@@ -151,8 +171,8 @@
             <li>Короткий опрос на 4 вопроса после теста</li>
             <li>Вы влияете на то, что попадёт в продукт</li>
           </ul>
-          <p class="fine">Оплата не нужна. Это исследование и ранний доступ, а не продажа готового продукта. Данные из письма используем только для связи по пилоту.</p>
-          <p class="fine">Сейчас готов <a href="#how" style="color: #ffb28f;">прототип сценария</a>; MVP плагина — в разработке.</p>
+          <p class="fine">Оплата не нужна: мы проверяем сценарий на реальных компаниях. Данные из письма используем только для связи по пилоту.</p>
+          <p class="fine">MVP плагина уже работает; <a href="#plugin" style="color: #ffb28f;">скриншоты — выше</a>.</p>
         </div>
 
         <div class="form-card">
@@ -178,7 +198,7 @@
         </details>
         <details>
           <summary>Будет ли PDF?</summary>
-          <p>В ранней версии — печатная версия сметы, которую можно сохранить в PDF из браузера. Фирменный PDF — в следующих версиях.</p>
+          <p>Сейчас есть публичная страница сметы; её можно распечатать или сохранить в PDF из браузера. Отдельный фирменный PDF — в следующих версиях.</p>
         </details>
         <details>
           <summary>Сколько стоит?</summary>
@@ -186,11 +206,11 @@
         </details>
         <details>
           <summary>Когда можно начать?</summary>
-          <p>Мы собираем первую группу из 5–10 компаний. Напишите письмо — ответим и зададим 4 коротких вопроса.</p>
+          <p>MVP уже работает. Собираем группу из 5–10 компаний: напишите письмо — ответим и зададим 4 коротких вопроса.</p>
         </details>
         <details>
           <summary>Кто за проектом?</summary>
-          <p>SmetaFlow — независимый проект: делаем WordPress-плагин для сервисных компаний. Сейчас ранняя стадия — прототип и пилот; готовый продукт ещё не продаётся.</p>
+          <p>SmetaFlow — независимый проект: делаем WordPress-плагин для сервисных компаний. MVP плагина уже работает; сейчас идёт набор на бесплатный пилот, продаж пока нет.</p>
         </details>
       </div>
     </section>
@@ -209,6 +229,6 @@
     </div>
   </footer>
 
-  <script src="static/demo.js?v=20261216-3" defer></script>
+  <script src="static/demo.js?v=20261217-1" defer></script>
 </body>
 </html>
